@@ -278,7 +278,8 @@ final class ReplicaTest extends ReplicaTestBase {
                 schemaGetter,
                 DEFAULT_COMPRESSION,
                 null,
-                projectionCache);
+                projectionCache,
+                Collections.emptyMap());
         LogReadInfo logReadInfo = logReplica.fetchRecords(fetchParams);
         assertLogRecordsEquals(
                 DATA1_ROW_TYPE, logReadInfo.getFetchedData().getRecords(), DATA1, schemaGetter);
@@ -304,7 +305,8 @@ final class ReplicaTest extends ReplicaTestBase {
                 schemaGetter,
                 DEFAULT_COMPRESSION,
                 null,
-                projectionCache);
+                projectionCache,
+                Collections.emptyMap());
         logReadInfo = logReplica.fetchRecords(fetchParams);
         assertLogRecordsEquals(
                 2, DATA2_ROW_TYPE, logReadInfo.getFetchedData().getRecords(), DATA2, schemaGetter);
@@ -1499,7 +1501,8 @@ final class ReplicaTest extends ReplicaTestBase {
                 replica.getSchemaGetter(),
                 DEFAULT_COMPRESSION,
                 null,
-                new ProjectionPushdownCache());
+                new ProjectionPushdownCache(),
+                Collections.emptyMap());
         LogReadInfo logReadInfo = replica.fetchRecords(fetchParams);
         return logReadInfo.getFetchedData().getRecords();
     }
